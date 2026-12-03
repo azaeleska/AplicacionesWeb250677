@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101923"><title>Mi experiencia NEXT UTXJ 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0b1118;--card:#14212c;--card2:#1b2b38;--line:#304352;--txt:#f4f7fa;--muted:#a8b7c5;--gold:#f2b766;--mint:#7de0b6;--blue:#8bc2ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#263b4b 0,transparent 36%),var(--bg);color:var(--txt);font-family:Manrope,Arial,sans-serif;line-height:1.6}.wrap{max-width:1120px;margin:auto;padding:0 24px}
+header{border-bottom:1px solid #ffffff18}.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:1.5px}.brand b{color:var(--gold)}.mono,.eyebrow{font:10px 'DM Mono';letter-spacing:1.5px;text-transform:uppercase}.mono{color:var(--muted)}
+.hero{padding:76px 0 60px;position:relative;overflow:hidden}.hero:after{content:"NEXT";position:absolute;right:-10px;top:0;font-size:clamp(130px,24vw,290px);font-weight:800;letter-spacing:-18px;color:#ffffff06;pointer-events:none}.eyebrow{color:var(--gold)}h1{font-size:clamp(43px,7vw,78px);line-height:1.02;letter-spacing:-4px;margin:17px 0;max-width:850px}h1 span{color:var(--gold)}.lead{max-width:690px;color:#c5d1db;font-size:15px}.pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.pill{border:1px solid #ffffff24;border-radius:30px;padding:7px 12px;font:9px 'DM Mono';color:#d6e0e7}
+.stats{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:11px;margin:0 0 48px}.stat{background:linear-gradient(145deg,#192a37,#111b25);border:1px solid var(--line);border-radius:14px;padding:17px}.stat small{display:block;color:var(--muted);font:9px 'DM Mono';text-transform:uppercase;letter-spacing:1px}.stat strong{display:block;font-size:23px;color:var(--gold);margin:4px 0}.stat.profile strong{font-size:15px;color:var(--txt)}.stat span{font-size:10px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:18px}.section-head h2{font-size:28px;margin:5px 0}.section-head p{max-width:400px;font-size:12px;color:var(--muted);margin:0}.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.legend span{border:1px solid var(--line);border-radius:25px;padding:6px 10px;color:var(--muted);font-size:10px}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--mint)}.legend .partial i{background:var(--gold)}.legend .program i{background:#7c8b98}
+.days{display:grid;gap:20px}.day{display:grid;grid-template-columns:64px 1fr;gap:14px;scroll-margin-top:20px}.rail{display:flex;align-items:center;flex-direction:column}.num{width:45px;height:45px;border:1px solid #8a6b43;background:#202a32;border-radius:14px;display:grid;place-items:center;color:var(--gold);font-weight:800}.rail small{font:9px 'DM Mono';color:var(--muted);margin-top:6px}.day-card{background:linear-gradient(145deg,#172632,#101923);border:1px solid var(--line);border-radius:18px;overflow:hidden}.day-card.featured{border-color:#3e8068}.day-card.partial{border-color:#8b6b40}.day-head{padding:21px 23px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;align-items:start}.day-head h3{font-size:22px;margin:4px 0}.day-head p{font-size:11px;color:var(--muted);margin:0}.status{font:9px 'DM Mono';padding:7px 10px;border-radius:25px;white-space:nowrap;color:var(--mint);background:#17382e;border:1px solid #39745f}.status.partial{color:var(--gold);background:#3b2d1d;border-color:#85643c}.day-body{padding:18px 23px 22px}.intro{background:#112c27;border-left:2px solid var(--mint);padding:12px 14px;border-radius:0 8px 8px 0;color:#cce8dc;font-size:11px;margin:0 0 14px}.day-card.partial .intro{background:#302719;border-color:var(--gold);color:#f0dfc5}.events{display:grid;gap:7px}.event{display:grid;grid-template-columns:100px 1fr auto;gap:13px;padding:12px 13px;border:1px solid #ffffff0c;border-radius:10px;background:#ffffff06}.event.attended{background:#122c26;border-color:#326b58}.event.in-window{background:#302719;border-color:#80613a}.event time{font:10px 'DM Mono';color:var(--gold);white-space:nowrap;padding-top:2px}.event h4{font-size:11px;line-height:1.5;margin:0 0 3px}.event p,.event small{display:block;margin:0;color:var(--muted);font-size:10px;line-height:1.55}.mark{font:9px 'DM Mono';color:var(--mint);white-space:nowrap}.event.in-window .mark{color:var(--gold)}.event.pause{opacity:.6}
+.reflection{margin-top:16px;border:1px solid #355e50;background:linear-gradient(130deg,#142c29,#14212a);border-radius:13px;padding:16px}.reflection-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:11px}.reflection-head strong{font-size:12px}.reflection-head span{font:9px 'DM Mono';color:var(--mint);letter-spacing:1px}.reflection p{font-size:11px;line-height:1.85;color:#d0dfd8;margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.learn{background:#ffffff08;border:1px solid #ffffff10;border-radius:9px;padding:11px}.learn h5{font-size:10px;margin:0 0 5px;color:#f2f6f4}.learn p{font-size:10px;line-height:1.7;color:#c1d1ca;margin:0}
+.closing{margin:44px 0 28px;padding:25px;border:1px solid #755b39;border-radius:17px;background:radial-gradient(circle at 90% 0,#49351d,transparent 42%),#171f25}.closing h2{font-size:24px;margin:6px 0 9px}.closing p{font-size:12px;color:#d1d9de;line-height:1.9;margin:0;max-width:900px}.closing b{color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:22px 0 32px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font:9px 'DM Mono';letter-spacing:1px}
+@media(max-width:740px){.stats{grid-template-columns:1fr 1fr}.stat.profile{grid-column:1/-1}.section-head{display:block}.section-head p{margin-top:8px}.day{grid-template-columns:40px 1fr;gap:8px}.num{width:36px;height:36px}.day-head{display:block;padding:17px}.status{display:inline-block;margin-top:10px}.day-body{padding:14px}.event{grid-template-columns:1fr;gap:4px}.mark{padding:0}.grid{grid-template-columns:1fr}h1{letter-spacing:-2px}.hero{padding:54px 0 42px}}
+@media print{body{background:white;color:#15212b}.day-card,.stat,.closing{background:white;box-shadow:none}.day-head h3,.event h4,.learn h5{color:#15212b}.day-head p,.event p,.event small,.learn p,.closing p,.stat span{color:#465563}.event{background:#f4f7f8}.event.attended{background:#e8f5ee}.reflection{background:#eef7f2}.hero{background:#152534;color:white;print-color-adjust:exact}.day-card,.event,.reflection,.stat{break-inside:avoid}}
+
+/* LÍNEA DEL TIEMPO CRONOLÓGICA */
+.days{position:relative;display:grid;gap:46px;padding:12px 0 20px}
+.days:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:linear-gradient(to bottom,transparent,var(--gold) 3%,var(--mint) 48%,var(--gold) 97%,transparent);opacity:.8}
+.day{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 82px minmax(0,1fr);gap:0;align-items:start}
+.day .rail{grid-column:2;grid-row:1;position:relative;z-index:2;align-items:center;padding-top:24px}
+.day .num{width:58px;height:58px;border-radius:50%;border:3px solid var(--bg);outline:1px solid var(--gold);background:#263b48;color:var(--gold);font-size:18px;box-shadow:0 0 0 7px #f2b76614}
+.day .rail small{margin-top:10px;font-size:9px;letter-spacing:1px}
+.day .day-card{grid-column:3;grid-row:1;min-width:0;position:relative}
+.day:nth-child(even) .day-card{grid-column:1}
+.day .day-card:before{content:"";position:absolute;top:43px;left:-9px;width:16px;height:16px;transform:rotate(45deg);background:#172632;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.day:nth-child(even) .day-card:before{left:auto;right:-9px;transform:rotate(225deg)}
+.day-card.featured{box-shadow:0 18px 45px #0003}
+.day-head{padding:25px 26px 20px}
+.day-head h3{font-size:25px;line-height:1.2}
+.day-body{padding:22px 26px 26px}
+.event{grid-template-columns:112px minmax(0,1fr) auto;padding:14px 15px}
+.event h4{font-size:12px}
+.event p,.event small{font-size:10px}
+.reflection{padding:19px;margin-top:20px}
+.reflection p,.learn p{font-size:11px;line-height:1.8}
+@media(max-width:740px){
+ .days{gap:27px;padding:8px 0 16px}
+ .days:before{left:23px;transform:none}
+ .day{grid-template-columns:46px minmax(0,1fr);gap:10px}
+ .day .rail,.day:nth-child(even) .rail{grid-column:1;grid-row:1;align-items:center;padding-top:16px}
+ .day .num{width:42px;height:42px;font-size:14px;border-width:2px;box-shadow:0 0 0 5px #f2b76614}
+ .day .rail small{font-size:8px;writing-mode:vertical-rl;letter-spacing:1px;margin-top:8px}
+ .day .day-card,.day:nth-child(even) .day-card{grid-column:2;grid-row:1}
+ .day .day-card:before,.day:nth-child(even) .day-card:before{left:-7px;right:auto;top:27px;width:12px;height:12px;transform:rotate(45deg)}
+ .day-head{padding:18px 17px 15px}
+ .day-head h3{font-size:20px}
+ .day-body{padding:15px}
+ .event{grid-template-columns:1fr;gap:5px;padding:11px}
+ .event time{font-size:9px}
+ .event h4{font-size:11px}
+ .mark{white-space:normal}
+}
+@media print{
+ .days:before{print-color-adjust:exact}
+ .day .num{print-color-adjust:exact}
+}
+
+
+/* NEXT UTXJ — recorrido interactivo y compacto */
+:root{--progress:0%}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+.nav{position:sticky;top:0;z-index:20;background:#0b1118eF;backdrop-filter:blur(14px)}
+.hero{padding:54px 0 38px}
+.hero-visual{position:relative;min-height:190px;margin-top:28px;border:1px solid #ffffff20;border-radius:18px;overflow:hidden;background:
+ radial-gradient(ellipse at 78% 42%,#3c8a7a88 0,transparent 23%),
+ radial-gradient(ellipse at 65% 50%,#e4a54e66 0,transparent 35%),
+ linear-gradient(115deg,#101c29,#183344 55%,#101923)}
+.hero-visual:before{content:"";position:absolute;inset:0;background:
+ linear-gradient(90deg,transparent 49.8%,#ffffff18 50%,transparent 50.2%),
+ repeating-linear-gradient(0deg,transparent 0 34px,#ffffff08 35px),
+ repeating-linear-gradient(90deg,transparent 0 34px,#ffffff08 35px);mask-image:linear-gradient(90deg,transparent,#000 35%,#000)}
+.hero-visual:after{content:"NEXT 2026";position:absolute;right:4%;bottom:-28px;font-size:clamp(50px,10vw,118px);font-weight:800;letter-spacing:-7px;color:#ffffff12}
+.hero-visual .orbit{position:absolute;width:190px;height:190px;border:1px solid #f2b76688;border-radius:50%;right:17%;top:50%;transform:translateY(-50%);box-shadow:0 0 0 22px #f2b7660a,0 0 0 48px #7de0b608}
+.hero-visual .core{position:absolute;right:calc(17% + 80px);top:50%;width:28px;height:28px;border-radius:50%;transform:translate(50%,-50%);background:var(--gold);box-shadow:0 0 30px #f2b766}
+.hero-visual .visual-copy{position:absolute;left:25px;top:50%;transform:translateY(-50%);max-width:52%;z-index:1}
+.hero-visual .visual-copy b{display:block;font-size:clamp(17px,3vw,27px);line-height:1.2}
+.hero-visual .visual-copy span{display:block;color:#c1d2dc;font-size:11px;margin-top:8px}
+.day-jump{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 24px}
+.day-jump a{font:9px 'DM Mono';letter-spacing:.7px;color:#c8d5de;text-decoration:none;border:1px solid var(--line);border-radius:30px;padding:8px 12px;background:#14212c;transition:.2s}
+.day-jump a:hover,.day-jump a.active{border-color:var(--gold);color:var(--gold);background:#f2b76612}
+.progress-wrap{position:sticky;top:70px;z-index:15;height:4px;background:#263743;margin:0 0 28px;border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;width:var(--progress);background:linear-gradient(90deg,var(--gold),var(--mint));box-shadow:0 0 12px #7de0b688;transition:width .12s linear}
+.days{position:relative;display:grid;gap:25px;padding:4px 0 12px}
+.days:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;transform:translateX(-50%);background:#304352;border-radius:9px}
+.days:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;transform:translateX(-50%);background:linear-gradient(to bottom,var(--gold),var(--mint));height:var(--progress);max-height:100%;border-radius:9px;pointer-events:none}
+.day{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr);gap:0;align-items:start}
+.day .rail{grid-column:2;grid-row:1;position:relative;z-index:3;align-items:center;padding-top:20px}
+.day .num{width:48px;height:48px;border-radius:50%;border:3px solid var(--bg);outline:1px solid #617888;background:#203340;color:#c2d0d9;font-size:14px;transition:.25s}
+.day.seen .num{background:#214b40;color:var(--mint);outline-color:var(--mint);box-shadow:0 0 0 6px #7de0b615}
+.day .rail small{margin-top:7px;font-size:8px;letter-spacing:1px}
+.day .day-card{grid-column:3;grid-row:1;min-width:0;position:relative;border-radius:14px}
+.day:nth-child(even) .day-card{grid-column:1}
+.day .day-card:before{content:"";position:absolute;top:37px;left:-7px;width:12px;height:12px;transform:rotate(45deg);background:#172632;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.day:nth-child(even) .day-card:before{left:auto;right:-7px;transform:rotate(225deg)}
+.day-head{padding:17px 19px 14px}
+.day-head h3{font-size:19px;line-height:1.25;margin:3px 0}
+.day-head p{font-size:10px}
+.day-body{padding:14px 18px 18px}
+.intro{font-size:10px;padding:9px 11px;margin-bottom:10px}
+.events{gap:5px}
+.event{grid-template-columns:88px minmax(0,1fr) auto;gap:9px;padding:9px 10px;border-radius:8px}
+.event time{font-size:9px}
+.event h4{font-size:10px;line-height:1.45}
+.event p,.event small{font-size:9px}
+.mark{font-size:8px}
+.reflection{margin-top:12px;padding:13px}
+.reflection-head{margin-bottom:8px}
+.reflection-head strong{font-size:11px}
+.learn{padding:9px}
+.learn h5{font-size:9px}
+.learn p,.reflection p{font-size:9px;line-height:1.65}
+.day-card .events{max-height:390px;overflow:auto;padding-right:3px}
+.day-card .events::-webkit-scrollbar{width:4px}
+.day-card .events::-webkit-scrollbar-thumb{background:#496071;border-radius:8px}
+.day-card .reflection{display:none}
+.day-card.open .reflection{display:block;animation:reveal .25s ease}
+.day-card .day-head{cursor:pointer}
+.day-card .day-head:focus{outline:2px solid var(--gold);outline-offset:-3px}
+.day-card .day-head:after{content:"＋";font:18px 'DM Mono';color:var(--gold);margin-left:auto;align-self:center}
+.day-card.open .day-head:after{content:"−"}
+.day-head{display:flex;align-items:center}
+.day-head>div{flex:1}
+.day-detail-hint{font:8px 'DM Mono';color:var(--gold);margin-top:6px;letter-spacing:.7px}
+@keyframes reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@media(max-width:740px){
+ .hero{padding:40px 0 28px}
+ .hero-visual{min-height:145px}
+ .hero-visual .orbit{width:120px;height:120px;right:10%}
+ .hero-visual .core{right:calc(10% + 50px)}
+ .hero-visual .visual-copy{left:16px;max-width:58%}
+ .day-jump{gap:5px}
+ .day-jump a{padding:7px 9px}
+ .progress-wrap{top:66px;margin-bottom:20px}
+ .days{gap:18px;padding-left:0}
+ .days:before,.days:after{left:21px;transform:none}
+ .day{grid-template-columns:42px minmax(0,1fr);gap:9px}
+ .day .rail{grid-column:1;grid-row:1;align-items:center;padding-top:13px}
+ .day .num{width:38px;height:38px;font-size:11px}
+ .day .rail small{font-size:7px;writing-mode:vertical-rl}
+ .day .day-card,.day:nth-child(even) .day-card{grid-column:2;grid-row:1}
+ .day .day-card:before,.day:nth-child(even) .day-card:before{left:-6px;right:auto;top:24px;width:10px;height:10px;transform:rotate(45deg)}
+ .day-head{padding:14px 13px 11px}
+ .day-head h3{font-size:17px}
+ .day-body{padding:11px}
+ .event{grid-template-columns:1fr;gap:3px;padding:9px}
+ .event time{font-size:8px}
+ .mark{white-space:normal}
+ .day-card .events{max-height:300px}
+}
+
+</style></head><body><div class="wrap">
+<header><div class="nav"><div class="brand">NEXT <b>UTXJ</b> / 2026</div><div class="mono">BITÁCORA PERSONAL · TECNOLOGÍAS DE LA INFORMACIÓN</div></div></header>
+<section class="hero"><div class="eyebrow">Universidad Tecnológica de Xicotepec de Juárez</div><h1>Mi experiencia en el<br><span>Congreso NEXT 2026.</span></h1><p class="lead">Cinco días de conferencias, talleres y experiencias para conocer nuevas herramientas, reflexionar sobre el futuro de la tecnología y conectar lo aprendido con mi formación profesional.</p><div class="pills"><span class="pill">23 — 27 NOVIEMBRE 2026</span><span class="pill">XICOTEPEC, PUEBLA</span><span class="pill">2.º CONGRESO INTERNACIONAL</span></div><div class="hero-visual"><div class="orbit"></div><div class="core"></div><div class="visual-copy"><b>Una semana.<br>Cinco días de ideas.</b><span>Conocimiento · Tecnología · Experiencias</span></div></div></section>
+<section class="stats"><div class="stat profile"><small>Participante</small><strong>Cristhian Azael Alvarado Escamilla</strong><span>Grupo 3er C · Universidad Tecnológica de Xicotepec</span></div><div class="stat"><small>Jornadas</small><strong>5</strong><span>Del 23 al 27 de noviembre</span></div><div class="stat"><small>Modalidades</small><strong>2</strong><span>Virtual y presencial</span></div><div class="stat"><small>Experiencias</small><strong>5 días</strong><span>Con asistencia diferenciada</span></div></section>
+<section><div class="section-head"><div><div class="eyebrow">Recorrido cronológico</div><h2>Mi ruta por el congreso</h2></div><p>Las actividades en las que participé tienen mayor protagonismo. El resto del programa se conserva como referencia y no se confunde con mi asistencia.</p></div>
+<div class="legend"><span><i></i> Participación indicada</span><span class="partial"><i></i> Horario parcial</span><span class="program"><i></i> Programa general</span></div>
+<nav class="day-jump" aria-label="Ir a un día"><a href="#dia-lunes">LUN</a><a href="#dia-martes">MAR</a><a href="#dia-miercoles">MIÉ</a><a href="#dia-jueves">JUE</a><a href="#dia-viernes">VIE</a></nav>
+<div class="progress-wrap" aria-label="Progreso de lectura"><div class="progress-fill"></div></div>
+<div class="days">
+<article class="day" id="dia-lunes"><div class="rail"><div class="num">01</div><small>LUNES</small></div><div class="day-card featured"><div class="day-head"><div><div class="eyebrow">23 de noviembre · modalidad virtual</div><h3>Conferencias en línea</h3><p>Una jornada para conocer aplicaciones de IA, seguridad, desarrollo y análisis de información.</p></div><span class="status">✓ ASISTÍ EN LÍNEA · JORNADA COMPLETA</span></div><div class="day-body"><p class="intro">Participé en las conferencias virtuales del día. Este bloque me permitió conocer distintas perspectivas sobre el uso actual de la inteligencia artificial y su relación con el desarrollo tecnológico.</p><div class="events">
+<div class="event attended"><time>09:00–10:00</time><div><h4>De las Palabras a la Inteligencia Artificial: PLN en Español</h4><p>Conferencia virtual</p><small>Dr. Víctor Giovanni Morales Trujillo</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>10:00–11:00</time><div><h4>Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa</h4><p>Conferencia virtual</p><small>Dra. Yenny Villuendas-Rey</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>11:00–12:00</time><div><h4>No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás</h4><p>Conferencia virtual</p><small>Ponente no indicado en el programa consultado</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event pause"><time>12:00–13:00</time><div><h4>Receso</h4><p>Pausa de actividades</p></div></div>
+<div class="event attended"><time>13:00–14:00</time><div><h4>Hackeando Mentes: La ingeniería Social y su impacto en México</h4><p>Conferencia virtual</p><small>MGTI. Ricardo Luis Ignacio Sánchez</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>14:00–15:00</time><div><h4>Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable</h4><p>Conferencia virtual</p><small>Ponente no indicado en el programa consultado</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>15:00–16:00</time><div><h4>IA en entornos de desarrollo reales</h4><p>Conferencia virtual</p><small>Ing. Irving Jahir Ramírez Flores</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>16:00–17:00</time><div><h4>Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration</h4><p>Conferencia virtual</p><small>Mtro. Alexander Agudelo Cárdenas</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>17:00–18:00</time><div><h4>Análisis de datos para la toma de decisiones estratégicas</h4><p>Conferencia virtual</p><small>Dra. Lesly Katherin Herrera Riveros</small></div><span class="mark">✓ ASISTÍ</span></div></div>
+<div class="reflection"><div class="reflection-head"><strong>Lo que me dejó esta jornada</strong><span>REFLEXIÓN PERSONAL · 8 CONFERENCIAS</span></div><div class="grid">
+<div class="learn"><h5>Procesamiento del lenguaje natural</h5><p>Comprendí que el PLN permite que las computadoras procesen y generen lenguaje humano. Me hizo pensar en la importancia de que los sistemas comprendan los matices y contextos propios del español.</p></div>
+<div class="learn"><h5>IA responsable e inclusiva</h5><p>Me quedó claro que una herramienta también debe ser justa, transparente y considerar a las personas afectadas por sus resultados. Los datos pueden reproducir sesgos si no se revisan.</p></div>
+<div class="learn"><h5>LLMs y agentes</h5><p>Identifiqué que los modelos de lenguaje y agentes pueden apoyar tareas complejas. Mi aprendizaje fue utilizarlos como apoyo, verificar sus respuestas y mantener criterio propio.</p></div>
+<div class="learn"><h5>Ingeniería social</h5><p>Reforcé la importancia de reconocer intentos de manipulación, enlaces sospechosos y suplantación de identidad. La seguridad también depende de nuestros hábitos.</p></div>
+<div class="learn"><h5>IA responsable en la práctica</h5><p>La sesión me hizo pensar en la responsabilidad de crear tecnología: una solución debe atender necesidades reales y considerar sus posibles consecuencias.</p></div>
+<div class="learn"><h5>IA en desarrollo de software</h5><p>La IA puede ayudar a programar, documentar y resolver problemas, pero el código debe comprenderse, probarse y revisarse antes de integrarlo.</p></div>
+<div class="learn"><h5>Robótica y navegación multimodal</h5><p>Conocí la idea de combinar instrucciones en lenguaje natural con aprendizaje por demostración para orientar robots móviles. Distintas fuentes de información pueden trabajar juntas.</p></div>
+<div class="learn"><h5>Análisis de datos</h5><p>Reforcé que tomar decisiones estratégicas requiere organizar e interpretar datos. La información adquiere valor cuando se analiza y se convierte en acciones fundamentadas.</p></div>
+</div></div></div></div></article>
+<article class="day" id="dia-martes"><div class="rail"><div class="num">02</div><small>MARTES</small></div><div class="day-card featured"><div class="day-head"><div><div class="eyebrow">24 de noviembre · experiencia práctica</div><h3>Taller de robótica con inteligencia artificial</h3><p>Una jornada con distintos talleres y actividades paralelas.</p></div><span class="status">✓ ASISTÍ AL TALLER DE ROBÓTICA</span></div><div class="day-body"><p class="intro">Mi participación principal fue en la Máster class de robótica con IA, en el Laboratorio 3. Las demás actividades aparecen como parte del programa, no como talleres que haya confirmado haber tomado.</p><div class="events">
+<div class="event"><time>09:00–10:00</time><div><h4>Que nadie robe tu sonrisa</h4><p>Conferencia magistral · Cancha techada</p><small>Ponente no indicado en el programa consultado</small></div></div>
+<div class="event"><time>09:00–13:00</time><div><h4>Construcciones de aplicaciones Web modernas con Django y MySQL</h4><p>Taller · Laboratorio 1</p><small>Dr. Franco Rojas López</small></div></div>
+<div class="event"><time>09:00–12:00</time><div><h4>Uso de GitHub para control de versiones y manejo de código</h4><p>Taller · Laboratorio 2</p><small>I.T.I.C. Luis Alberto Flores Velázquez</small></div></div>
+<div class="event attended"><time>09:00–12:00</time><div><h4>Máster class de robótica con IA</h4><p>Taller · Laboratorio 3</p><small>Dr. Omar Arturo Domínguez Ramírez</small></div><span class="mark">✓ MI TALLER</span></div>
+<div class="event"><time>09:00–12:00</time><div><h4>Fundamentos de DFMA para la innovación</h4><p>Taller · Laboratorio 4</p><small>Dr. Eduardo Alvarado Santos</small></div></div>
+<div class="event"><time>09:00–12:00</time><div><h4>Inkscape — diseño gráfico vectorial</h4><p>Taller · Laboratorio 6</p><small>M.T.I. Ricardo Luna Santos</small></div></div>
+<div class="event pause"><time>12:00–13:00</time><div><h4>Receso</h4><p>Pausa de actividades</p></div></div>
+<div class="event"><time>12:00–15:00</time><div><h4>Anatomía de una idea: Un recorrido por el proceso creativo de la ilustración</h4><p>Taller · Laboratorio 6</p><small>Lic. Fernanda Flores Negrete</small></div></div>
+<div class="event"><time>13:00–17:00</time><div><h4>Programar es lo fácil, lo difícil es entender qué quiere el cliente</h4><p>Taller · Laboratorio de Idiomas</p><small>Ing. Daniel Abinadab Arista Romero</small></div></div>
+<div class="event"><time>13:00–17:00</time><div><h4>Evitando el desvelo: Armando tu infraestructura segura y disponible</h4><p>Taller · Laboratorio 1</p><small>Ing. Iván Ernesto López Flores</small></div></div>
+<div class="event"><time>13:00–17:00</time><div><h4>Error 500: tic, tac, $$</h4><p>Taller · Laboratorio 3</p><small>Ing. Noé Aguilar Farías</small></div></div>
+<div class="event"><time>13:00–17:00</time><div><h4>De Junior a Arquitecto de Software</h4><p>Taller · Laboratorio 4</p><small>Ing. Luis Alejandro Gómez Santillán</small></div></div></div>
+<div class="reflection"><div class="reflection-head"><strong>Mi experiencia: robótica e inteligencia artificial</strong><span>PARTICIPACIÓN DESTACADA</span></div><p>La máster class me permitió relacionar la programación con el funcionamiento de sistemas físicos. Comprendí que la robótica no consiste solamente en construir un mecanismo: también implica captar información del entorno, procesarla y decidir cómo responder. La inteligencia artificial puede aportar capacidades para interpretar situaciones y mejorar la autonomía de un robot, pero necesita integrarse con sensores, programación, pruebas y ajustes. Me llevé una visión más práctica de cómo distintas áreas de la tecnología se conectan para crear soluciones.</p></div></div></div></article>
+<article class="day" id="dia-miercoles"><div class="rail"><div class="num">03</div><small>MIÉRCOLES</small></div><div class="day-card featured"><div class="day-head"><div><div class="eyebrow">25 de noviembre · Centro Cultural Xicotepec</div><h3>Conferencias presenciales</h3><p>Una jornada sobre aplicaciones de IA en tecnología, seguridad y salud.</p></div><span class="status">✓ ASISTÍ A TODAS LAS CONFERENCIAS</span></div><div class="day-body"><p class="intro">Asistí presencialmente a todas las conferencias del día en el Centro Cultural Xicotepec. Fue una de las jornadas más completas porque pude escuchar los temas en vivo y relacionarlos con aplicaciones reales.</p><div class="events">
+<div class="event attended"><time>09:00–09:50</time><div><h4>Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales</h4><p>Conferencia presencial · Centro Cultural Xicotepec</p><small>Dr. Juan Carlos González Islas</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>09:50–10:40</time><div><h4>Estado Actual de la Inteligencia Artificial</h4><p>Conferencia presencial · Centro Cultural Xicotepec</p><small>Dr. Félix Agustín Castro Espinoza</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>10:40–11:30</time><div><h4>Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial</h4><p>Conferencia presencial · Centro Cultural Xicotepec</p><small>Ing. Sergio Cruz Molina</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event pause"><time>11:30–12:00</time><div><h4>Receso</h4><p>Pausa de actividades</p></div></div>
+<div class="event attended"><time>12:00–12:50</time><div><h4>Machine Learning: aplicaciones en la salud</h4><p>Conferencia presencial · Centro Cultural Xicotepec</p><small>Dra. Abril Valeria Uriarte Arcia</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>12:50–13:40</time><div><h4>La transición hacia el diagnóstico Médico Aumentado por IA</h4><p>Conferencia presencial · Centro Cultural Xicotepec</p><small>Dr. Antonio Alarcón Paredes</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>13:40–14:30</time><div><h4>Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva</h4><p>Conferencia presencial · Centro Cultural Xicotepec</p><small>Dr. Elías Jesús Ventura Molina</small></div><span class="mark">✓ ASISTÍ</span></div></div>
+<div class="reflection"><div class="reflection-head"><strong>Lo que aprendí en las conferencias presenciales</strong><span>PARTICIPACIÓN DESTACADA · 6 CONFERENCIAS</span></div><div class="grid">
+<div class="learn"><h5>IA y análisis de la marcha humana</h5><p>Comprendí que los sistemas inteligentes pueden estudiar patrones de movimiento y que los ambientes virtuales permiten observar información de una manera más controlada. Me llamó la atención la conexión entre tecnología y movimiento humano.</p></div>
+<div class="learn"><h5>Estado actual de la IA</h5><p>Me ayudó a ubicar el avance de la inteligencia artificial y reconocer que sus aplicaciones crecen en diferentes sectores. También entendí que es importante mantenerse actualizado y evaluar sus capacidades y límites.</p></div>
+<div class="learn"><h5>Ciberseguridad en la era de la IA</h5><p>Reforcé que la innovación debe ir acompañada de protección. Los sistemas conectados manejan información valiosa y necesitan medidas de seguridad, prevención y actualización constante.</p></div>
+<div class="learn"><h5>Machine Learning en la salud</h5><p>Conocí cómo el aprendizaje automático puede analizar datos y detectar patrones que apoyen la investigación y los procesos de atención. La calidad de los datos es fundamental.</p></div>
+<div class="learn"><h5>Diagnóstico médico aumentado por IA</h5><p>Aprendí que la IA puede aportar información para apoyar el análisis clínico, pero no sustituye el criterio profesional. La tecnología tiene valor cuando complementa la experiencia humana.</p></div>
+<div class="learn"><h5>IA y apnea obstructiva del sueño</h5><p>Me pareció interesante conocer cómo los datos relacionados con el sueño pueden analizarse para identificar patrones asociados con la apnea. Esta charla mostró aplicaciones concretas de IA en salud.</p></div>
+</div></div></div></div></article>
+<article class="day" id="dia-jueves"><div class="rail"><div class="num">04</div><small>JUEVES</small></div><div class="day-card partial"><div class="day-head"><div><div class="eyebrow">26 de noviembre · bloque de asistencia</div><h3>Participación de 11:00 a 13:00</h3><p>El programa contempló talleres simultáneos y actividades en distintos espacios.</p></div><span class="status partial">◷ ASISTÍ DE 11:00 A 13:00</span></div><div class="day-body"><p class="intro">Mi asistencia ese día fue únicamente de 11:00 a 13:00. Como el programa muestra actividades paralelas en ese horario, no atribuyo mi participación a todos los talleres ni afirmo cuál elegí.</p><div class="events">
+<div class="event"><time>07:00–11:00</time><div><h4>Conociendo BigQuery y SQL en la nube</h4><p>Taller · Laboratorio 3</p><small>Ing. Ángel Iván Pérez Morales</small></div></div>
+<div class="event"><time>08:00–10:00</time><div><h4>Ingeniería de Prompts y LLMs: Integración de Modelos de Lenguaje Avanzados en Aplicaciones con Python. I</h4><p>Taller · Laboratorio 1</p><small>M.C.I.C. Alan Carlos Curiel Consuelos; M.C.C. Antonello Garibaldi Rodríguez; D.C.C. Emmanuel Alejandro Ruiz Fonseca</small></div></div>
+<div class="event"><time>09:00</time><div><h4>Construyendo tu ventaja desde cero</h4><p>Conferencia magistral · Cancha techada</p><small>Ponente no indicado en el programa consultado</small></div></div>
+<div class="event in-window"><time>11:00–13:00*</time><div><h4>Ingeniería de Prompts y LLMs: Integración de Modelos de Lenguaje Avanzados en Aplicaciones con Python. II</h4><p>Taller · Laboratorio 1 · En el bloque de mi asistencia</p><small>M.C.I.C. Alan Carlos Curiel Consuelos; M.C.C. Antonello Garibaldi Rodríguez; D.C.C. Emmanuel Alejandro Ruiz Fonseca</small></div><span class="mark">HORARIO</span></div>
+<div class="event"><time>08:00–10:00</time><div><h4>De los Datos a la Predicción: Construcción de Modelos de Machine Learning con Scikit-Learn. I</h4><p>Taller · Laboratorio 2</p><small>D.C.C. Gerardo Acevedo Sánchez; D.C.C. Rodolfo Salgado Rivera; Dr. Cornelio Yáñez Márquez</small></div></div>
+<div class="event in-window"><time>11:00–13:00</time><div><h4>De los Datos a la Predicción: Construcción de Modelos de Machine Learning con Scikit-Learn. II</h4><p>Taller · Laboratorio 2 · En el bloque de mi asistencia</p><small>D.C.C. Gerardo Acevedo Sánchez; D.C.C. Rodolfo Salgado Rivera; Dr. Cornelio Yáñez Márquez</small></div><span class="mark">HORARIO</span></div>
+<div class="event"><time>13:00–17:00</time><div><h4>Pensamiento Computacional Práctico: Decisiones, Bucles y Modularidad</h4><p>Taller · Laboratorio 2</p><small>M.T.I. Cupertino Luna Trejo</small></div></div>
+<div class="event"><time>13:00–16:00</time><div><h4>Del Concepto al Prototipo: Diseño UI/UX Ágil con Inteligencia Artificial</h4><p>Taller · Laboratorio 6</p><small>Ing. Arantxa Pérez Castillo</small></div></div>
+<div class="event"><time>14:00–18:00</time><div><h4>Houston, tenemos un bug: pruebas automatizadas y observabilidad en una app real, caso de uso OrbitaKids</h4><p>Taller · Laboratorio 1</p><small>Ing. René Jesús Nochebuena Guerrero</small></div></div></div>
+<div class="reflection"><div class="reflection-head"><strong>Aprendizaje del bloque al que asistí</strong><span>REFLEXIÓN DEL HORARIO · 11:00–13:00</span></div><p>Durante el tiempo que participé, reforcé la importancia de trabajar con métodos y herramientas que permiten resolver problemas de manera estructurada. Los temas del bloque estaban relacionados con el uso de modelos de lenguaje aplicados a Python y con la construcción de modelos de Machine Learning. Me llevo la idea de que, para aprovechar estas herramientas, primero hay que plantear bien el problema, preparar la información, formular instrucciones claras y comprobar los resultados. Esta reflexión corresponde al horario en el que estuve presente y no afirma que haya tomado los dos talleres simultáneos.</p></div></div></div></article>
+<article class="day" id="dia-viernes"><div class="rail"><div class="num">05</div><small>VIERNES</small></div><div class="day-card featured"><div class="day-head"><div><div class="eyebrow">27 de noviembre · cierre del congreso</div><h3>Proyectos, tecnología y clausura</h3><p>Una jornada de conferencias magistrales, demostración de proyectos y cierre.</p></div><span class="status">✓ ASISTÍ HASTA LAS 15:45 · CLAUSURA</span></div><div class="day-body"><p class="intro">Participé en las actividades de la jornada hasta las 15:45, incluyendo la clausura. El viernes fue una oportunidad para reunir aprendizajes y observar proyectos desarrollados en la comunidad universitaria.</p><div class="events">
+<div class="event attended"><time>09:00–10:30</time><div><h4>Sí todo está saliendo bien, algo estás haciendo mal</h4><p>Conferencia magistral · Cancha techada</p><small>Ponente no indicado en el programa consultado</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>09:00</time><div><h4>6.ª Demostración de Proyectos Integradores 2026</h4><p>Demostración · Cancha techada</p><small>Área de Tecnologías de la Información</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>10:30–11:00</time><div><h4>Conferencia magistral</h4><p>Cancha techada</p><small>Título y ponente no indicados en el programa consultado</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>11:00–11:30</time><div><h4>¿IA-tú sabes?</h4><p>Conferencia magistral · Cancha techada</p><small>L.S.C.A. Raúl Eduardo González Argote</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>11:30–12:00</time><div><h4>Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA</h4><p>Conferencia magistral · Cancha techada</p><small>Ponente no indicado en el programa consultado</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event pause"><time>12:00–12:30</time><div><h4>Receso</h4><p>Pausa de actividades</p></div></div>
+<div class="event attended"><time>12:45–13:30</time><div><h4>¿De qué escuela vienes?</h4><p>Conferencia magistral · Cancha techada</p><small>I.T.I.C. Rodolfo J. Cuevas Cabrera</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>13:30–14:15</time><div><h4>Del Código al Dato: Construyendo la Tecnología del Futuro</h4><p>Conferencia magistral · Cancha techada</p><small>Ing. Uriel Arturo Leal Romero</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>14:15–15:00</time><div><h4>Más Allá del Producto: Personas, Procesos e Innovación</h4><p>Conferencia magistral · Cancha techada</p><small>I.T.I.C. Edith Calva Pacheco</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>15:00–15:45</time><div><h4>Ecosistemas Digitales</h4><p>Conferencia magistral · Cancha techada</p><small>M.B.A. Perla Salcedo Sánchez</small></div><span class="mark">✓ ASISTÍ</span></div>
+<div class="event attended"><time>15:45</time><div><h4>Clausura</h4><p>Cierre del 2.º Congreso Internacional NEXT UTXJ 2026</p></div><span class="mark">✓ ESTUVE PRESENTE</span></div></div>
+<div class="reflection"><div class="reflection-head"><strong>Lo que me llevo del cierre</strong><span>REFLEXIÓN PERSONAL · HASTA LA CLAUSURA</span></div><div class="grid">
+<div class="learn"><h5>Mejora continua</h5><p>Me quedé con la idea de que no debemos conformarnos con que algo simplemente funcione. Siempre es posible revisar procesos, detectar oportunidades y aprender de los errores.</p></div>
+<div class="learn"><h5>Demostración de proyectos</h5><p>Observar los proyectos integradores me permitió valorar cómo se combinan conocimientos para desarrollar soluciones. También reconocí la importancia de explicar el propósito y funcionamiento del trabajo.</p></div>
+<div class="learn"><h5>Comprender la IA</h5><p>La charla me hizo reflexionar sobre la necesidad de entender las herramientas de IA, conocer sus límites y utilizarlas con responsabilidad, en lugar de aceptar automáticamente todo lo que generan.</p></div>
+<div class="learn"><h5>Copilotos en el aula</h5><p>Aprendí que los copilotos pueden apoyar la programación y el aprendizaje, pero su mayor utilidad está en ayudar a razonar, explorar alternativas y comprender los conceptos.</p></div>
+<div class="learn"><h5>Intercambio entre instituciones</h5><p>Compartir experiencias con estudiantes y comunidades de otras escuelas amplía nuestra perspectiva y permite conocer distintas formas de aprender y trabajar.</p></div>
+<div class="learn"><h5>Del código al dato</h5><p>Reforcé la relación entre programación, datos y toma de decisiones. Desarrollar tecnología también significa transformar información en resultados que aporten valor.</p></div>
+<div class="learn"><h5>Personas, procesos e innovación</h5><p>Comprendí que una solución tecnológica no depende únicamente del producto final: necesita considerar a las personas, organizar procesos y mejorar continuamente.</p></div>
+<div class="learn"><h5>Ecosistemas digitales y clausura</h5><p>Me llevo una visión de cómo plataformas, servicios y usuarios se conectan dentro de un ecosistema digital. El cierre me permitió reunir ideas de toda la semana y reconocer cuánto puedo seguir aprendiendo.</p></div>
+</div></div></div></div></article>
+</div></section>
+<section class="closing"><div class="eyebrow">Reflexión final</div><h2>Una experiencia que conecta lo aprendido con lo que quiero construir.</h2><p>Mi participación en NEXT UTXJ 2026 me permitió ampliar mi perspectiva sobre la tecnología. Desde las conferencias virtuales hasta el taller práctico de robótica, las conferencias presenciales y las actividades de cierre, pude reconocer que la inteligencia artificial, la programación, la seguridad y el análisis de datos no son temas aislados: se complementan para crear soluciones. Me llevo nuevas ideas, preguntas y motivación para seguir desarrollando mis habilidades, experimentar con herramientas y aplicar lo aprendido en mis proyectos académicos y personales.</p></section>
+<footer><span>MI BITÁCORA · NEXT UTXJ 2026</span><span>CRISTHIAN AZAEL ALVARADO ESCAMILLA · 3ER C</span></footer>
+</div>
+<script>
+(() => {
+ const cards = [...document.querySelectorAll('.day-card')];
+ cards.forEach((card, index) => {
+   const head = card.querySelector('.day-head');
+   if (!head) return;
+   head.setAttribute('role','button');
+   head.setAttribute('tabindex','0');
+   head.setAttribute('aria-expanded','false');
+   head.setAttribute('aria-label','Mostrar u ocultar reflexión del día ' + (index+1));
+   const toggle = () => {
+     const open = card.classList.toggle('open');
+     head.setAttribute('aria-expanded', String(open));
+   };
+   head.addEventListener('click', toggle);
+   head.addEventListener('keydown', e => {
+     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+   });
+ });
+ const progress = () => {
+   const max = document.documentElement.scrollHeight - window.innerHeight;
+   const pct = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+   document.documentElement.style.setProperty('--progress', pct + '%');
+ };
+ window.addEventListener('scroll', progress, {passive:true});
+ window.addEventListener('resize', progress);
+ progress();
+ const sections = ids => ids.map(id => document.getElementById(id)).filter(Boolean);
+ const days = sections(['dia-lunes','dia-martes','dia-miercoles','dia-jueves','dia-viernes']);
+ const links = [...document.querySelectorAll('.day-jump a')];
+ if ('IntersectionObserver' in window) {
+   const observer = new IntersectionObserver(entries => {
+     entries.forEach(entry => {
+       if (!entry.isIntersecting) return;
+       const i = days.indexOf(entry.target);
+       links.forEach((link,j) => link.classList.toggle('active', i === j));
+       entry.target.classList.add('seen');
+     });
+   }, {rootMargin:'-25% 0px -55% 0px'});
+   days.forEach(day => observer.observe(day));
+ }
+})();
+</script>
+
+</body></html>
